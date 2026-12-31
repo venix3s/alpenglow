@@ -11,28 +11,16 @@ h1{font-size:40px;margin:0 0 12px}main{padding:24px;max-width:560px}
 </style>
 </head>
 <body>
-<main><h1 id="big">One moment...</h1><p id="small">Opening Google.</p></main>
+<main><h1 id="big">One moment...</h1><p id="small">Going back to the game.</p></main>
 <script>
 (function () {
   var NOTE = "alpenglow_signin", BACK = "alpenglow_signin_back";
-  function say(big, small) {
-    document.getElementById("big").textContent = big;
-    document.getElementById("small").textContent = small;
-  }
   var here = new URLSearchParams(location.search), hash = new URLSearchParams(location.hash.slice(1));
   var code = here.get("code"), error = here.get("error") || hash.get("error");
-  if (!code && !error) return; // the game just opened this tab and sends it on to Google
-  history.replaceState(null, "", "signin.html"); // don't leave the answer in the address bar
-  var note = null;
   try {
-    note = JSON.parse(localStorage.getItem(NOTE));
-    if (note) localStorage.setItem(BACK, JSON.stringify(code ? { code: code } : { error: "stopped" }));
+    if ((code || error) && localStorage.getItem(NOTE)) localStorage.setItem(BACK, JSON.stringify(code ? { code: code } : { error: "stopped" }));
   } catch (e) {}
-  if (!note) return say("That didn't work", "Close this tab, go back to the game and try again.");
-  if (!note.tab) return location.replace("./");
-  if (code) say("You're signed in", "Close this tab to go back to the game.");
-  else say("Sign-in was stopped", "Close this tab, go back to the game and try again.");
-  window.close();
+  location.replace("./"); // the game does the rest when it starts
 })();
 </script>
 </body>
